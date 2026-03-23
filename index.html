@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Canyi - 17 Años</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;600&display=swap');
+
+        :root {
+            --primary-gold: #d4af37;
+            --soft-white: #f8f9fa;
+        }
+
+        body, html { 
+            margin: 0; padding: 0; width: 100%; height: 100%; 
+            overflow: hidden; background: #050505; 
+            font-family: 'Montserrat', sans-serif; color: white; 
+        }
+
+        canvas { position: fixed; width: 100%; height: 100%; z-index: 1; top: 0; left: 0; }
+
+        /* Pantalla de Inicio */
+        #overlay { 
+            position: absolute; width: 100%; height: 100%; 
+            display: flex; flex-direction: column; justify-content: center; 
+            align-items: center; z-index: 100; 
+            background: rgba(0,0,0,0.85); transition: opacity 1.5s ease; 
+            cursor: pointer; text-align: center; padding: 20px; box-sizing: border-box;
+        }
+
+        h1 { 
+            font-family: 'Dancing Script', cursive; font-size: clamp(2.5rem, 8vw, 4rem); 
+            color: var(--primary-gold); text-shadow: 0 0 20px rgba(212, 175, 55, 0.5); 
+            margin-bottom: 15px; line-height: 1.2;
+        }
+
+        .tap-msg { 
+            font-size: 0.7rem; letter-spacing: 4px; 
+            animation: pulse 2s infinite; color: #fff; opacity: 0.8;
+        }
+
+        /* Contenedor del Libro */
+        #book-container { 
+            display: none; position: absolute; width: 100%; height: 100%; 
+            justify-content: center; align-items: center; z-index: 50; 
+            opacity: 0; transition: opacity 1.5s ease;
+        }
+
+        .book { 
+            width: 320px; height: 480px; position: relative; 
+            perspective: 1500px; transition: transform 0.5s;
+        }
+
+        .page { 
+            width: 100%; height: 100%; position: absolute; top: 0; left: 0; 
+            transform-origin: left; transform-style: preserve-3d; 
+            transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1); 
+            cursor: pointer; background: #fff; border-radius: 0 15px 15px 0; 
+            overflow: hidden; box-shadow: 10px 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .page img { width: 100%; height: 75%; object-image: cover; display: block; }
+
+        .page-text { 
+            padding: 20px; color: #1a1a1a; text-align: center; 
+            font-size: 0.85rem; height: 25%; display: flex; 
+            align-items: center; justify-content: center; 
+            font-style: italic; line-height: 1.4;
+        }
+
+        /* Efecto de Volteo */
+        .flipped { transform: rotateY(-180deg); z-index: 10 !important; }
+
+        /* Portada y Contraportada */
+        .p-front { 
+            z-index: 50; background: linear-gradient(135deg, #111 0%, #222 100%); 
+            color: var(--primary-gold); border: 1px solid #333;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+        }
+
+        .p-back { background: #fff; z-index: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+
+        @keyframes pulse { 0%, 100% { opacity: 0.3; transform: scale(0.98); } 50% { opacity: 1; transform: scale(1); } }
+
+        @media (max-width: 400px) {
+            .book { width: 280px; height: 420px; }
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="canvas"></canvas>
+
+<div id="overlay" onclick="openBook()">
+    <h1>Feliz Cumpleaños <br> Canyi Tereza</h1>
+    <p class="tap-msg">TOCA LA GALAXIA PARA ENTRAR</p>
+</div>
+
+<div id="book-container">
+    <div class="book" id="book">
+        
+        <div class="page p-front" style="z-index: 20;" onclick="turnPage(this)">
+            <h2 style="font-family: 'Dancing Script'; font-size: 2.8rem; margin: 0;">Mis 17 Motivos</h2>
+            <div style="width: 50px; height: 2px; background: var(--primary-gold); margin: 20px 0;"></div>
+            <p style="font-size: 0.7rem; letter-spacing: 3px; color: white;">UNA HISTORIA POR YNOA</p>
+            <small style="margin-top: 40px; color: #888; font-size: 0.6rem;">(Toca las páginas para avanzar)</small>
+        </div>
+
+        <div class="page" style="z-index: 19;" onclick="turnPage(this)">
+            <img src="https://i.ibb.co/MyRJxtZd/Whats-App-Image-2026-03-23-at-7-42-47-PM.jpg" alt="Foto 1">
+            <div class="page-text">"Desde pequeña ya tenías esa luz que hoy me sigue iluminando."</div>
+        </div>
+
+        <div class="page" style="z-index: 18;" onclick="turnPage(this)">
+            <img src="https://i.ibb.co/TMDZzWNC/Whats-App-Image-2026-03-23-at-7-42-47-PM-2.jpg" alt="Foto 2">
+            <div class="page-text">"El tiempo pasa, pero tu esencia es lo que me mantiene aquí."</div>
+        </div>
+
+        <div class="page" style="z-index: 17;" onclick="turnPage(this)">
+            <img src="https://i.ibb.co/7J2Wq34T/Whats-App-Image-2026-03-23-at-7-42-47-PM-3.jpg" alt="Foto 3">
+            <div class="page-text">"Amo cada locura y cada detalle que te hace ser tú."</div>
+        </div>
+
+        <div class="page" style="z-index: 16;" onclick="turnPage(this)">
+            <img src="https://i.ibb.co/C3bhZBq6/Whats-App-Image-2026-03-23-at-7-42-47-PM-4.jpg" alt="Foto 4">
+            <div class="page-text">"Tu sonrisa es mi parte favorita de este mundo."</div>
+        </div>
+
+        <div class="page" style="z-index: 15;" onclick="turnPage(this)">
+            <img src="https://i.ibb.co/rK80Gb2D/Whats-App-Image-2026-03-23-at-7-43-15-PM.jpg" alt="Foto 5">
+            <div class="page-text">"Querer querernos... en las buenas y en las malas."</div>
+        </div>
+
+        <div class="page" style="z-index: 14;" onclick="turnPage(this)">
+            <img src="https://i.ibb.co/Q7HNWnZK/Whats-App-Image-2026-03-23-at-7-43-16-PM.jpg" alt="Foto 6">
+            <div class="page-text">"Situaciones de la vida nos apartan, pero mi corazón no te suelta."</div>
+        </div>
+
+        <div class="page" style="z-index: 13;" onclick="turnPage(this)">
+            <img src="https://i.ibb.co/G3b1tPwc/image.png" alt="Foto 7">
+            <div class="page-text">"Eres el mejor capítulo de mi propia historia."</div>
+        </div>
+
+        <div class="page p-back" style="z-index: 12;">
+            <h3 style="color: #000; font-family: 'Dancing Script'; font-size: 2.2rem; margin: 0;">Eternamente</h3>
+            <p style="color: #d43737; font-size: 2rem; margin: 10px 0;">♥</p>
+            <p style="color: #444; font-size: 0.8rem; padding: 0 30px; font-weight: 600;">No importa el tiempo ni el lugar, siempre estaré para ti. Felices 17, mi reina.</p>
+            <p style="font-weight: bold; color: #000; margin-top: 20px; letter-spacing: 2px;">YNOA</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    // --- LÓGICA DE LA GALAXIA ---
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    let stars = [];
+
+    function init() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        stars = Array.from({length: 250}, () => ({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            r: Math.random() * 1.5,
+            v: Math.random() * 0.5 + 0.1,
+            o: Math.random()
+        }));
+    }
+
+    function animate() {
+        ctx.fillStyle = '#050505';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        
+        stars.forEach(s => {
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(255, 255, 255, ${Math.sin(Date.now() * 0.001 + s.o) * 0.5 + 0.5})`;
+            ctx.fill();
+            s.y -= s.v;
+            if (s.y < 0) s.y = canvas.height;
+        });
+        requestAnimationFrame(animate);
+    }
+
+    // --- LÓGICA DEL LIBRO ---
+    function openBook() {
+        const overlay = document.getElementById('overlay');
+        const bc = document.getElementById('book-container');
+        
+        overlay.style.opacity = '0';
+        setTimeout(() => {
+            overlay.style.display = 'none';
+            bc.style.display = 'flex';
+            setTimeout(() => bc.style.opacity = '1', 100);
+        }, 1500);
+    }
+
+    function turnPage(element) {
+        element.classList.toggle('flipped');
+        
+        // Ajuste de z-index dinámico para que las páginas no se encimen mal
+        if (element.classList.contains('flipped')) {
+            setTimeout(() => {
+                element.style.zIndex = "1";
+            }, 600);
+        } else {
+            element.style.zIndex = "20";
+        }
+    }
+
+    window.onresize = init;
+    init();
+    animate();
+</script>
+</body>
+</html>
